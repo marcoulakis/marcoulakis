@@ -14,13 +14,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Snake animation
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-
       - name: Stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
@@ -38,6 +31,14 @@ jobs:
           path: dist/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
+
+      # Runs after the cards: this Docker action would create dist/ as root
+      - name: Snake animation
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v5
